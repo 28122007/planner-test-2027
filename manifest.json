@@ -1,0 +1,16 @@
+{
+    "name": "Smart Student Planner",
+    "short_name": "Student Planner",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#f4f6fb",
+    "theme_color": "#1e293b",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "icon.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

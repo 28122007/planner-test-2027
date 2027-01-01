@@ -1,0 +1,545 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#1e293b">
+
+    <title>Smart Student Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2>📚 Student Planner</h2>
+
+            <button id="themeToggle" class="theme-btn">
+                🌙 Dark Mode
+            </button>
+
+            <!-- NOTIFICATIONS -->
+            <div class="notification-box">
+
+                <h3>
+                    🔔 Notifications
+                    <span id="notificationCount">0</span>
+                </h3>
+
+                <p>Tasks that need your attention</p>
+
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav>
+
+                <a href="#dashboard" class="nav-link active">
+                    🏠 Dashboard
+                </a>
+
+                <a href="#tasks" class="nav-link">
+                    📝 My Tasks
+                </a>
+
+                <a href="#timetable" class="nav-link">
+                    📅 Timetable
+                </a>
+
+                <a href="#progress" class="nav-link">
+                    📊 Progress
+                </a>
+
+                <a href="#weeklyReport" class="nav-link">
+                    📈 Weekly Report
+                </a>
+
+                <a href="#recommendations" class="nav-link">
+                    🧠 Recommendations
+                </a>
+
+                <a href="#settings" class="nav-link">
+                    ⚙️ Settings
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <p>Stay Focused!</p>
+                <p>Keep Growing 🚀</p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- DASHBOARD HEADER -->
+            <header id="dashboard">
+
+                <div>
+
+                    <h1>Welcome, Student! 👋</h1>
+
+                    <p>Let's make today productive.</p>
+
+                </div>
+
+                <div class="date" id="currentDate"></div>
+
+            </header>
+
+
+            <!-- STUDENT PROFILE -->
+            <section class="profile-section">
+
+                <h2>🎓 Student Profile</h2>
+
+                <div class="profile-card">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        👩‍🎓
+                    </div>
+
+                    <div class="profile-details">
+
+                        <h3 id="displayName">Your Name</h3>
+
+                        <p id="displayCollege">College Name</p>
+
+                        <p id="displayCourse">Course / Branch</p>
+
+                        <button id="editProfileBtn" type="button">
+                            ✏️ Edit Profile
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SMART REMINDERS -->
+            <section class="reminder-section">
+
+                <h2>🔔 Smart Reminders</h2>
+
+                <div id="reminderList">
+
+                    <p>No upcoming reminders.</p>
+
+                </div>
+
+                <button id="enableNotifications" type="button">
+                    Enable Notifications
+                </button>
+
+            </section>
+
+
+            <!-- TODAY AND OVERDUE TASKS -->
+            <section class="special-tasks">
+
+                <div class="today-section">
+
+                    <h2>📅 Today's Tasks</h2>
+
+                    <div id="todayTasksList">
+                        No tasks for today.
+                    </div>
+
+                </div>
+
+                <div class="overdue-section">
+
+                    <h2>⚠️ Overdue Tasks</h2>
+
+                    <div id="overdueTasksList">
+                        No overdue tasks.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DEADLINE REMINDERS -->
+            <section class="reminder-section">
+
+                <h2>🔔 Deadline Reminders</h2>
+
+                <div id="deadlineReminderList">
+
+                    <p>No upcoming deadlines!</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- DASHBOARD STATISTICS -->
+            <section class="cards-container">
+
+                <div class="card">
+
+                    <h3>Total Tasks</h3>
+
+                    <h2 id="totalTasks">0</h2>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Completed Tasks</h3>
+
+                    <h2 id="completedTasks">0</h2>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Pending Tasks</h3>
+
+                    <h2 id="pendingTasks">0</h2>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Upcoming Deadlines</h3>
+
+                    <h2 id="upcomingTasks">0</h2>
+
+                </div>
+
+            </section>
+
+
+            <!-- MY TASKS -->
+            <section class="section-box" id="tasks">
+
+                <h2>📝 My Tasks</h2>
+
+                <form id="taskForm">
+
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Enter your task"
+                        required
+                    >
+
+                    <input
+                        type="date"
+                        id="deadlineInput"
+                        required
+                    >
+
+                    <select id="priorityInput">
+
+                        <option value="Low">
+                            Low Priority
+                        </option>
+
+                        <option value="Medium" selected>
+                            Medium Priority
+                        </option>
+
+                        <option value="High">
+                            High Priority
+                        </option>
+
+                    </select>
+
+                    <button type="submit">
+                        + Add Task
+                    </button>
+
+                </form>
+
+
+                <!-- TASK SEARCH -->
+                <div class="task-search">
+
+                    <input
+                        type="text"
+                        id="searchTaskInput"
+                        placeholder="🔍 Search your tasks..."
+                    >
+
+                </div>
+
+
+                <!-- TASK FILTERS -->
+                <div class="task-filters">
+
+                    <button
+                        class="filter-btn active"
+                        data-filter="all"
+                        type="button">
+
+                        All Tasks
+
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="pending"
+                        type="button">
+
+                        Pending
+
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="completed"
+                        type="button">
+
+                        Completed
+
+                    </button>
+
+                </div>
+
+
+                <!-- TASK LIST -->
+                <div id="taskList"></div>
+
+
+                <!-- EXPORT TASKS -->
+                <div class="export-buttons">
+
+                    <button id="exportCSV" type="button">
+                        📄 Export CSV
+                    </button>
+
+                    <button id="exportPDF" type="button">
+                        📕 Export PDF
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- TIMETABLE -->
+            <section class="section-box" id="timetable">
+
+                <h2>📅 My Timetable</h2>
+
+                <form id="scheduleForm">
+
+                    <input
+                        type="time"
+                        id="scheduleTime"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        id="scheduleSubject"
+                        placeholder="Enter subject or activity"
+                        required
+                    >
+
+                    <button type="submit">
+                        + Add Schedule
+                    </button>
+
+                </form>
+
+
+                <!-- SCHEDULE LIST -->
+                <div id="scheduleList"></div>
+
+
+                <!-- SMART SCHEDULE -->
+                <button id="smartScheduleBtn" type="button">
+
+                    ✨ Generate Smart Schedule
+
+                </button>
+
+                <div id="smartScheduleResult"></div>
+
+
+                <!-- RESCHEDULE -->
+                <button id="rescheduleBtn" type="button">
+
+                    🔄 Reschedule Pending Tasks
+
+                </button>
+
+                <div id="rescheduleMessage"></div>
+
+            </section>
+
+
+            <!-- PROGRESS -->
+            <section class="section-box" id="progress">
+
+                <h2>📊 My Progress</h2>
+
+                <div class="progress-container">
+
+                    <div class="progress-bar">
+
+                        <div
+                            id="progressFill"
+                            class="progress-fill">
+                        </div>
+
+                    </div>
+
+                    <p id="progressText">
+                        0% Completed
+                    </p>
+
+                    <p id="productivityStatus">
+                        Start completing your tasks!
+                    </p>
+
+                </div>
+
+
+                <!-- ANALYTICS -->
+                <div class="analytics-container">
+
+                    <div class="analytics-card">
+
+                        <h3>Total Tasks</h3>
+
+                        <p id="analyticsTotal">0</p>
+
+                    </div>
+
+                    <div class="analytics-card">
+
+                        <h3>Completed</h3>
+
+                        <p id="analyticsCompleted">0</p>
+
+                    </div>
+
+                    <div class="analytics-card">
+
+                        <h3>Pending</h3>
+
+                        <p id="analyticsPending">0</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- WEEKLY REPORT -->
+            <section class="section-box" id="weeklyReport">
+
+                <h2>📈 Weekly Report</h2>
+
+                <p>
+                    Review your productivity and weekly progress.
+                </p>
+
+                <div id="weeklyReportContent">
+
+                    <p>Your weekly report will appear here.</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECOMMENDATIONS -->
+            <section class="section-box" id="recommendations">
+
+                <h2>🧠 Smart Recommendations</h2>
+
+                <p>
+                    Suggestions to help you organize your studies.
+                </p>
+
+                <div id="recommendationsList">
+
+                    <p>
+                        Add tasks and complete them to receive
+                        productivity suggestions.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- SETTINGS -->
+            <section class="section-box" id="settings">
+
+                <h2>⚙️ Settings</h2>
+
+                <div class="settings-content">
+
+                    <h3>Planner Preferences</h3>
+
+                    <p>
+                        Manage your planner preferences and
+                        notification settings.
+                    </p>
+
+                    <button
+                        id="settingsThemeToggle"
+                        type="button">
+
+                        Change Theme
+
+                    </button>
+
+                    <button
+                        id="settingsNotificationBtn"
+                        type="button">
+
+                        Enable Notifications
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer>
+
+                <p>
+                    © 2026 Smart Student Planner.
+                    Stay Organized and Keep Growing 🚀
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

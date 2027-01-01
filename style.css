@@ -1,0 +1,1564 @@
+/* =========================================
+   1. UNIVERSAL STYLING
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fb;
+    color: #1e293b;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+button {
+    font-family: inherit;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+input,
+select {
+    font-family: inherit;
+    outline: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   2. MAIN CONTAINER
+========================================= */
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================================
+   3. SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background-color: #1e293b;
+    color: white;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sidebar h2 {
+    font-size: 21px;
+    margin-bottom: 35px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background-color: #3b82f6;
+}
+
+.sidebar-bottom {
+    text-align: center;
+    line-height: 25px;
+    color: #cbd5e1;
+}
+
+/* =========================================
+   4. MAIN CONTENT
+========================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   5. HEADER
+========================================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #64748b;
+}
+
+.date {
+    color: #475569;
+    font-weight: bold;
+}
+
+/* =========================================
+   6. PROFILE SECTION
+========================================= */
+
+.profile-section {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.profile-section h2 {
+    margin-bottom: 20px;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-avatar {
+    width: 85px;
+    height: 85px;
+    min-width: 85px;
+    background-color: #dbeafe;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.profile-details h3 {
+    margin-bottom: 8px;
+}
+
+.profile-details p {
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+#editProfileBtn {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+#editProfileBtn:hover {
+    background-color: #1d4ed8;
+}
+
+/* =========================================
+   7. DASHBOARD CARDS
+========================================= */
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    border-left: 5px solid #3b82f6;
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 30px;
+    color: #1e293b;
+}
+
+/* =========================================
+   8. COMMON SECTIONS
+========================================= */
+
+.section-box {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.section-box h2 {
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   9. INPUTS
+========================================= */
+
+input:focus,
+select:focus {
+    border-color: #3b82f6;
+}
+
+/* =========================================
+   10. TASK FORM
+========================================= */
+
+#taskForm {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+#taskForm input,
+#taskForm select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+#taskInput {
+    flex: 2;
+    min-width: 150px;
+}
+
+#taskForm button,
+#clearTasks {
+    padding: 12px 18px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 7px;
+}
+
+#taskForm button:hover {
+    background-color: #2563eb;
+}
+
+/* =========================================
+   11. TASK SEARCH
+========================================= */
+
+.task-search {
+    margin: 20px 0;
+}
+
+.task-search input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+/* =========================================
+   12. TASK FILTERS
+========================================= */
+
+.task-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+.filter-btn:hover {
+    background-color: #cbd5e1;
+}
+
+.filter-btn.active {
+    background-color: #6366f1;
+    color: white;
+}
+
+/* =========================================
+   13. TASK CARDS
+========================================= */
+
+#taskList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    flex-wrap: wrap;
+}
+
+.task-card:hover {
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+}
+
+.task-info {
+    flex: 1;
+    min-width: 150px;
+}
+
+.task-info h3 {
+    margin-bottom: 7px;
+}
+
+.task-info p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.task-actions button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+}
+
+.task-actions button:first-child {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.edit-btn,
+.edit-schedule {
+    background-color: #f59e0b;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+.task-actions button:last-child {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.completed h3 {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+/* =========================================
+   14. PRIORITY COLORS
+========================================= */
+
+.priority-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.priority-badge.high {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.priority-badge.medium {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.priority-badge.low {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+/* =========================================
+   15. TIMETABLE FORM
+========================================= */
+
+#scheduleForm {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+#scheduleForm input {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+#scheduleSubject {
+    flex: 1;
+    min-width: 150px;
+}
+
+#scheduleForm button {
+    padding: 12px 18px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 7px;
+}
+
+/* =========================================
+   16. SCHEDULE ITEMS
+========================================= */
+
+#scheduleList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.schedule-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+}
+
+.schedule-item span {
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.schedule-item button:last-child {
+    background-color: #fee2e2;
+    color: #dc2626;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+/* =========================================
+   17. SMART SCHEDULING
+========================================= */
+
+#smartScheduleBtn {
+    background-color: #7c3aed;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+#smartScheduleResult {
+    margin-top: 20px;
+}
+
+#smartScheduleResult p {
+    background-color: #f5f3ff;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 5px solid #7c3aed;
+    border-radius: 8px;
+}
+
+/* =========================================
+   18. AUTOMATIC RESCHEDULING
+========================================= */
+
+#rescheduleBtn {
+    background-color: #0d9488;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+}
+
+#rescheduleMessage {
+    margin-top: 12px;
+    color: #15803d;
+    font-weight: bold;
+}
+
+/* =========================================
+   19. ANALYTICS
+========================================= */
+
+.analytics-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.analytics-card {
+    background-color: #f1f5f9;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.analytics-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.analytics-card h2,
+.analytics-card p {
+    color: #2563eb;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* =========================================
+   20. PROGRESS BAR
+========================================= */
+
+.progress-bar,
+.progress-container {
+    width: 100%;
+    height: 15px;
+    background-color: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+#progressFill,
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background-color: #22c55e;
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+#progressText {
+    color: #64748b;
+    margin-top: 10px;
+}
+
+/* =========================================
+   21. PRODUCTIVITY STATUS
+========================================= */
+
+.productivity-heading {
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+#productivityStatus {
+    background-color: #eff6ff;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* =========================================
+   22. CHART
+========================================= */
+
+.progress-chart {
+    background-color: white;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.progress-chart h2 {
+    margin-bottom: 20px;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    height: 300px;
+    margin: auto;
+}
+
+/* =========================================
+   23. WEEKLY CHART
+========================================= */
+
+.weekly-chart {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+.weekly-chart h3 {
+    margin-bottom: 20px;
+}
+
+.weekly-chart canvas {
+    max-height: 350px;
+}
+
+/* =========================================
+   24. TODAY AND OVERDUE TASKS
+========================================= */
+
+.special-tasks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.today-section,
+.overdue-section {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.today-section h2 {
+    color: #2563eb;
+    margin-bottom: 15px;
+}
+
+.overdue-section h2 {
+    color: #dc2626;
+    margin-bottom: 15px;
+}
+
+.special-task-item {
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    background-color: #f1f5f9;
+}
+
+.overdue-item {
+    border-left: 4px solid #dc2626;
+}
+
+.today-item {
+    border-left: 4px solid #2563eb;
+}
+
+/* =========================================
+   25. DEADLINE REMINDERS
+========================================= */
+
+.reminder-section {
+    background-color: white;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.reminder-section h2 {
+    margin-bottom: 15px;
+}
+
+#reminderList {
+    margin: 15px 0;
+}
+
+.reminder-item {
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    background-color: #f1f5f9;
+    border-left: 5px solid #2563eb;
+}
+
+.reminder-item.today,
+.reminder-item.overdue {
+    border-left-color: #dc2626;
+    background-color: #fee2e2;
+}
+
+.reminder-item.tomorrow {
+    border-left-color: #f59e0b;
+    background-color: #fef3c7;
+}
+
+.reminder-item.upcoming {
+    border-left-color: #16a34a;
+    background-color: #dcfce7;
+}
+
+/* =========================================
+   26. NOTIFICATIONS
+========================================= */
+
+.notification-box {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+#notificationCount {
+    display: inline-block;
+    background-color: #ef4444;
+    color: white;
+    border-radius: 50%;
+    min-width: 22px;
+    padding: 3px 6px;
+    text-align: center;
+    font-size: 12px;
+}
+
+#enableNotifications {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+/* =========================================
+   27. EXPORT BUTTONS
+========================================= */
+
+.export-buttons {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.export-buttons button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 14px;
+}
+
+.export-buttons button:hover {
+    background-color: #1d4ed8;
+}
+
+/* =========================================
+   28. SETTINGS
+========================================= */
+
+#clearTasks {
+    background-color: #dc2626;
+}
+
+#clearTasks:hover {
+    background-color: #b91c1c;
+}
+
+/* =========================================
+   29. DARK MODE BUTTON
+========================================= */
+
+.theme-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #334155;
+    color: white;
+    margin-top: 20px;
+}
+
+.theme-btn:hover {
+    background-color: #475569;
+}
+
+/* =========================================
+   30. DARK MODE
+========================================= */
+
+body.dark-mode {
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+body.dark-mode .main-content {
+    background-color: #0f172a;
+}
+
+body.dark-mode .section-box,
+body.dark-mode .card,
+body.dark-mode .profile-section,
+body.dark-mode .progress-chart,
+body.dark-mode .today-section,
+body.dark-mode .overdue-section,
+body.dark-mode .reminder-section,
+body.dark-mode .notification-box,
+body.dark-mode .weekly-report,
+body.dark-mode .weekly-chart {
+    background-color: #1e293b;
+    color: #f8fafc;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode .card h2 {
+    color: #f8fafc;
+}
+
+body.dark-mode p {
+    color: #cbd5e1;
+}
+
+body.dark-mode .card h3,
+body.dark-mode .task-info p {
+    color: #94a3b8;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background-color: #334155;
+    color: white;
+    border: 1px solid #475569;
+}
+
+body.dark-mode input::placeholder {
+    color: #cbd5e1;
+}
+
+body.dark-mode .task-card {
+    background-color: #334155;
+    border-color: #475569;
+}
+
+body.dark-mode .schedule-item {
+    border-color: #475569;
+}
+
+body.dark-mode .analytics-card,
+body.dark-mode .weekly-card {
+    background-color: #334155;
+}
+
+body.dark-mode .analytics-card h3,
+body.dark-mode .analytics-card h2,
+body.dark-mode .analytics-card p,
+body.dark-mode .weekly-card h3,
+body.dark-mode .weekly-card p {
+    color: #f8fafc;
+}
+
+body.dark-mode .special-task-item,
+body.dark-mode .reminder-item {
+    color: #1e293b;
+}
+
+body.dark-mode .profile-avatar {
+    background-color: #334155;
+    color: #93c5fd;
+}
+
+body.dark-mode #productivityStatus,
+body.dark-mode .productive-day {
+    background-color: #334155;
+    color: #f8fafc;
+}
+
+body.dark-mode .weekly-chart {
+    background-color: #1e293b;
+}
+
+body.dark-mode .chart-bar p {
+    color: #f8fafc;
+}
+
+/* =========================================
+   31. WEEKLY REPORT
+========================================= */
+
+.weekly-report {
+    margin-top: 25px;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.weekly-report h2 {
+    margin-bottom: 20px;
+}
+
+.weekly-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.weekly-card {
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #f1f5f9;
+    text-align: center;
+}
+
+.weekly-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.weekly-card p {
+    font-size: 25px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.weekly-progress {
+    margin-top: 25px;
+}
+
+.weekly-progress-bar {
+    width: 100%;
+    height: 15px;
+    background-color: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.weekly-progress-fill {
+    width: 0%;
+    height: 100%;
+    background-color: #22c55e;
+    transition: width 0.5s ease;
+}
+
+.productive-day {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #eff6ff;
+    border-radius: 10px;
+}
+
+/* =========================================
+   32. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .cards-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-content {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        padding: 18px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sidebar nav a {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .special-tasks {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .weekly-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .cards-container {
+        grid-template-columns: 1fr;
+    }
+
+    #taskForm,
+    #scheduleForm {
+        flex-direction: column;
+    }
+
+    #taskForm input,
+    #taskForm select,
+    #taskForm button,
+    #scheduleForm input,
+    #scheduleForm button {
+        width: 100%;
+    }
+
+    .task-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .task-actions {
+        width: 100%;
+    }
+
+    .profile-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .section-box {
+        padding: 18px;
+    }
+
+    .export-buttons {
+        flex-direction: column;
+    }
+
+    .export-buttons button {
+        width: 100%;
+    }
+
+    .schedule-item {
+        gap: 10px;
+    }
+
+    .weekly-chart {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .card h2 {
+        font-size: 25px;
+    }
+
+    .task-actions button {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+}
+/* =========================================
+   33. GLOBAL SMOOTH TRANSITIONS
+========================================= */
+
+.card,
+.section-box,
+.task-card,
+.schedule-item,
+.profile-section,
+.notification-box,
+.weekly-report,
+.analytics-card,
+.weekly-card {
+    transition: all 0.3s ease;
+}
+
+.card:hover,
+.analytics-card:hover,
+.weekly-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================
+   34. IMPROVED BUTTON HOVER EFFECTS
+========================================= */
+
+button {
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#smartScheduleBtn:hover {
+    background-color: #6d28d9;
+}
+
+#rescheduleBtn:hover {
+    background-color: #0f766e;
+}
+
+#enableNotifications:hover {
+    background-color: #1d4ed8;
+}
+
+.edit-btn:hover,
+.edit-schedule:hover {
+    background-color: #d97706;
+}
+
+
+/* =========================================
+   35. IMPROVED SEARCH BAR
+========================================= */
+
+.task-search {
+    position: relative;
+}
+
+.task-search input {
+    width: 100%;
+    padding: 14px 18px;
+    background-color: white;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.task-search input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+
+/* =========================================
+   36. IMPROVED FORM INPUTS
+========================================= */
+
+#taskForm input,
+#taskForm select,
+#scheduleForm input {
+    background-color: white;
+    color: #1e293b;
+    transition: all 0.3s ease;
+}
+
+#taskForm input:focus,
+#taskForm select:focus,
+#scheduleForm input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+
+/* =========================================
+   37. RECOMMENDATIONS SECTION
+========================================= */
+
+.recommendations-section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.recommendations-section h2 {
+    margin-bottom: 20px;
+    color: #1e293b;
+}
+
+.recommendation-card {
+    padding: 18px;
+    margin-bottom: 12px;
+    background-color: #eff6ff;
+    border-left: 5px solid #3b82f6;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.recommendation-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.recommendation-card h3 {
+    margin-bottom: 8px;
+    color: #1e40af;
+}
+
+.recommendation-card p {
+    color: #475569;
+    line-height: 1.6;
+}
+
+.recommendation-item {
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    background-color: #f1f5f9;
+}
+
+
+/* =========================================
+   38. IMPROVED SIDEBAR NAVIGATION
+========================================= */
+
+.sidebar nav a {
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.sidebar nav a:hover {
+    padding-left: 20px;
+}
+
+.sidebar nav a.active {
+    background-color: #3b82f6;
+    font-weight: bold;
+}
+
+.theme-btn {
+    width: 100%;
+}
+
+
+/* =========================================
+   39. IMPROVED TASK CARDS
+========================================= */
+
+.task-card {
+    transition: all 0.3s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
+    border-color: #93c5fd;
+}
+
+.task-actions button:hover {
+    filter: brightness(0.95);
+}
+
+
+/* =========================================
+   40. DARK MODE IMPROVEMENTS
+========================================= */
+
+body.dark-mode .recommendations-section {
+    background-color: #1e293b;
+    color: #f8fafc;
+}
+
+body.dark-mode .recommendations-section h2,
+body.dark-mode .recommendation-card h3 {
+    color: #f8fafc;
+}
+
+body.dark-mode .recommendation-card {
+    background-color: #334155;
+    border-left-color: #60a5fa;
+}
+
+body.dark-mode .recommendation-card p,
+body.dark-mode .recommendation-item {
+    color: #e2e8f0;
+}
+
+body.dark-mode .task-search input {
+    background-color: #334155;
+    color: #f8fafc;
+    border-color: #475569;
+}
+
+body.dark-mode .task-search input::placeholder {
+    color: #cbd5e1;
+}
+
+body.dark-mode .task-card {
+    background-color: #334155;
+    border-color: #475569;
+    color: #f8fafc;
+}
+
+body.dark-mode .task-info h3 {
+    color: #f8fafc;
+}
+
+body.dark-mode .schedule-item {
+    background-color: #273449;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+body.dark-mode .special-task-item {
+    background-color: #334155;
+    color: #f8fafc;
+}
+
+body.dark-mode .reminder-item {
+    color: #f8fafc;
+}
+
+body.dark-mode .reminder-item.today,
+body.dark-mode .reminder-item.overdue {
+    background-color: #7f1d1d;
+    color: #fee2e2;
+}
+
+body.dark-mode .reminder-item.tomorrow {
+    background-color: #78350f;
+    color: #fef3c7;
+}
+
+body.dark-mode .reminder-item.upcoming {
+    background-color: #14532d;
+    color: #dcfce7;
+}
+
+body.dark-mode .analytics-card,
+body.dark-mode .weekly-card {
+    background-color: #334155;
+    color: #f8fafc;
+}
+
+body.dark-mode .analytics-card h3,
+body.dark-mode .analytics-card h2,
+body.dark-mode .analytics-card p,
+body.dark-mode .weekly-card h3,
+body.dark-mode .weekly-card p {
+    color: #f8fafc;
+}
+
+body.dark-mode #productivityStatus,
+body.dark-mode .productive-day {
+    background-color: #334155;
+    color: #f8fafc;
+}
+
+body.dark-mode #smartScheduleResult p {
+    background-color: #334155;
+    color: #f8fafc;
+}
+
+body.dark-mode #rescheduleMessage {
+    color: #86efac;
+}
+
+body.dark-mode .profile-details p {
+    color: #cbd5e1;
+}
+
+body.dark-mode .filter-btn {
+    background-color: #334155;
+    color: #f8fafc;
+}
+
+body.dark-mode .filter-btn.active {
+    background-color: #6366f1;
+    color: white;
+}
+
+body.dark-mode .weekly-progress-bar {
+    background-color: #475569;
+}
+
+
+/* =========================================
+   41. NOTIFICATION IMPROVEMENTS
+========================================= */
+
+.notification-box {
+    transition: all 0.3s ease;
+}
+
+.notification-box:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+#notificationCount {
+    font-weight: bold;
+}
+
+
+/* =========================================
+   42. RESPONSIVE IMPROVEMENTS
+========================================= */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .sidebar nav a {
+        text-align: center;
+        padding: 12px 6px;
+        font-size: 13px;
+    }
+
+    .sidebar nav a:hover {
+        padding-left: 6px;
+    }
+
+    .theme-btn {
+        width: 100%;
+    }
+
+    .main-content {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .cards-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .weekly-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .recommendations-section {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .sidebar nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cards-container {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .task-actions {
+        width: 100%;
+    }
+
+    .task-actions button {
+        flex: 1;
+    }
+
+    .recommendation-card {
+        padding: 14px;
+    }
+
+    .notification-box,
+    .weekly-report,
+    .section-box {
+        padding: 16px;
+    }
+}
+
+
+/* =========================================
+   43. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
